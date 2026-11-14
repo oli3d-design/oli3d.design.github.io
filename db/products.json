@@ -1232,6 +1232,116 @@
             "weight": 0.5
         },
         {
+            "id": "pokeball_0016_pidgey",
+            "name": "Pidgey Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Pidgey. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261029_142608.jpg",
+            "images": [
+                "products/20261029_142608.jpg",
+                "products/20261029_142611.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/pidgey-pokeball-3d-1324172287",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0017_pidgeotto",
+            "name": "Pidgeotto Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Pidgeotto. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 9.0,
+            "image": "products/20261029_142622.jpg",
+            "images": [
+                "products/20261029_142622.jpg",
+                "products/20261029_142625.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/pidgeotto-pokeball-3d-1324172880",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0018_pidgeot",
+            "name": "Pidgeot Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Pidgeotto. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 9.0,
+            "image": "products/20261029_142634.jpg",
+            "images": [
+                "products/20261029_142634.jpg",
+                "products/20261029_142637.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/pidgeotto-pokeball-3d-1324172880",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0019_rattata",
+            "name": "Rattata Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Rattata. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261022_132631.jpg",
+            "images": [
+                "products/20261022_132631.jpg",
+                "products/20261022_132636.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/rattata-pokeball-3d-1324174104",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0020_raticate",
+            "name": "Raticate Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Raticate. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261022_132624.jpg",
+            "images": [
+                "products/20261022_132624.jpg",
+                "products/20261022_132653.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/raticate-pokeball-3d-1324174757",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
             "id": "pokeball_0025_pikachu",
             "name": "Pikachu Pokeball 3D",
             "description": "Pokeball impresa en 3D con diseño de Pikachu. Colecciona todas las pokeballs de tus Pokémon favoritos. Opcionalmente, se puede añadir la peana con el número de la Pokedex por 1€ más",
@@ -1984,7 +2094,7 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-09-23",
-            "wallapopLink": "https://es.wallapop.com/item/tauros-pokeball-3d-1316802009",
+            "wallapopLink": "https://es.wallapop.com/item/tauros-pokeball-3d-1324259780",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2068,7 +2178,7 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-02-08",
-            "wallapopLink": "https://es.wallapop.com/item/0134-vaporeon-pokeball-3d-1280635525",
+            "wallapopLink": "https://es.wallapop.com/item/vaporeon-pokeball-3d-1324260412",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2156,7 +2266,7 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-02-08",
-            "wallapopLink": "https://es.wallapop.com/item/snorlax-pokeball-3d-1316805644",
+            "wallapopLink": "https://es.wallapop.com/item/snorlax-pokeball-3d-1324261035",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2289,7 +2399,51 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-02-08",
-            "wallapopLink": "https://es.wallapop.com/item/mew-pokeball-3d-1316808579",
+            "wallapopLink": "https://es.wallapop.com/item/mewtwo-pokeball-3d-1316808054",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0152_chikorita",
+            "name": "Chikorita Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Chikorita. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261029_142647.jpg",
+            "images": [
+                "products/20261029_142647.jpg",
+                "products/20261029_142651.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/chikorita-pokeball-3d-1324175954",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0175_togepi",
+            "name": "Togepi Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Togepi. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261029_143409.jpg",
+            "images": [
+                "products/20261029_143409.jpg",
+                "products/20261029_143413.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/togepi-pokeball-3d-1324176610",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2507,7 +2661,29 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-02-08",
-            "wallapopLink": "https://es.wallapop.com/item/0384-rayquaza-pokeball-3d-1280639463",
+            "wallapopLink": "https://es.wallapop.com/item/rayquaza-pokeball-3d-1324261721",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_0393_piplup",
+            "name": "Piplup Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Piplup. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.5,
+            "image": "products/20261030_131246.jpg",
+            "images": [
+                "products/20261030_131246.jpg",
+                "products/20261030_131250.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/piplup-pokeball-3d-1324227185",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2597,6 +2773,28 @@
             "weight": 0.5
         },
         {
+            "id": "pokeball_gloria_ball",
+            "name": "Gloria ball Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Gloria ball. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.0,
+            "image": "products/20261028_085417.jpg",
+            "images": [
+                "products/20261028_085417.jpg",
+                "products/20261028_085420.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/gloria-ball-pokeball-3d-1324251158",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
             "id": "pokeball_honorball",
             "name": "Honorball Pokeball 3D",
             "description": "Pokeball impresa en 3D con diseño de Honorball. Colecciona todas las pokeballs de tus Pokémon favoritos.",
@@ -2618,6 +2816,28 @@
             "weight": 0.5
         },
         {
+            "id": "pokeball_lujo_ball",
+            "name": "Lujo Ball Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Lujo Ball. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.0,
+            "image": "products/20261028_085428.jpg",
+            "images": [
+                "products/20261028_085428.jpg",
+                "products/20261028_085431.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/lujo-ball-pokeball-3d-1324251914",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
             "id": "pokeball_masterball",
             "name": "Masterball Pokeball 3D",
             "description": "Pokeball impresa en 3D con diseño de Masterball. Colecciona todas las pokeballs de tus Pokémon favoritos.",
@@ -2635,6 +2855,28 @@
             "material": "PLA",
             "createdAt": "2026-10-24",
             "wallapopLink": "https://es.wallapop.com/item/masterball-pokeball-3d-1316815740",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
+            "id": "pokeball_ocaso_ball",
+            "name": "Ocaso Ball Pokeball 3D",
+            "description": "Pokeball impresa en 3D con diseño de Ocaso Ball. Colecciona todas las pokeballs de tus Pokémon favoritos.",
+            "price": 8.0,
+            "image": "products/20261028_085402.jpg",
+            "images": [
+                "products/20261028_085402.jpg",
+                "products/20261028_085405.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "https://es.wallapop.com/item/ocaso-ball-pokeball-3d-1324252576",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -2813,6 +3055,29 @@
             "weight": 0.5
         },
         {
+            "id": "pack_gastly_haunter_mega_gengar",
+            "name": "Pack Pokeballs 3D Gastly, Haunter, Mega Gengar",
+            "description": "Pack de 3 pokeballs impresas en 3D: Gastly, Haunter y Gengar. ¡La línea evolutiva fantasma! Opcionalmente, se puede añadir la peana con el número de la Pokedex por 1€ más",
+            "price": 25.0,
+            "image": "products/20260121_102259.jpg",
+            "images": [
+                "products/20260121_102259.jpg",
+                "products/20260127_163635.jpg",
+                "products/20260130_143323.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-02-08",
+            "wallapopLink": "https://es.wallapop.com/item/pack-pokeballs-3d-gastly-haunter-gengar-1316819143",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
             "id": "pack_koffing_weezing",
             "name": "Pack Pokeballs 3D Koffing, Weezing",
             "description": "Pack de 2 pokeballs impresas en 3D: Koffing y Weezing. ¡La línea evolutiva del gas venenoso!",
@@ -2943,6 +3208,29 @@
             "weight": 0.5
         },
         {
+            "id": "pack_pidgey_pidgeotto_pidgeot",
+            "name": "Pack Pokeballs 3D Pidgey, Pidgeotto, Pidgeot",
+            "description": "Pack de 3 pokeballs impresas en 3D: Pidgey, Pidgeotto y Pidgeot. ¡Colecciónalas todas!",
+            "price": 25.0,
+            "image": "products/20261029_142707.jpg",
+            "images": [
+                "products/20261029_142707.jpg",
+                "products/20261029_142710.jpg",
+                "products/20261029_142713.jpg"
+            ],
+            "highlighted": false,
+            "categories": [
+                "pokeballs",
+                "figures"
+            ],
+            "size": "",
+            "material": "PLA",
+            "createdAt": "2026-11-14",
+            "wallapopLink": "",
+            "vintedLink": "",
+            "weight": 0.5
+        },
+        {
             "id": "pack_pokeballs_basicas",
             "name": "Pack Pokeballs 3D Pokeball, Superball, Ultraball, Masterball, Honorball",
             "description": "Pack de las 6 pokeballs básicas impresas en 3D: Pokeball, Superball, Ultraball, Masterball, Honorball y más. ¡Las clásicas de siempre!",
@@ -2965,7 +3253,7 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-10-24",
-            "wallapopLink": "https://es.wallapop.com/item/pack-pokeballs-3d-pokeball-superball-ultraball-1316822272",
+            "wallapopLink": "https://es.wallapop.com/item/pack-pokeballs-3d-pokeball-superball-ultraball-1324263603",
             "vintedLink": "",
             "weight": 0.5
         },
@@ -3007,7 +3295,7 @@
             "size": "",
             "material": "PLA",
             "createdAt": "2026-02-08",
-            "wallapopLink": "https://es.wallapop.com/item/pack-pokeballs-3d-venusaur-charizard-blastoise-1280642116",
+            "wallapopLink": "https://es.wallapop.com/item/pack-pokeballs-3d-venusaur-charizard-blastoise-1324264239",
             "vintedLink": "",
             "weight": 0.5
         },

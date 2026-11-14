@@ -1,23 +1,40 @@
 # 📦 Subir Pokeballs a Wallapop — Guía paso a paso
 
-## Requisitos previos
-
-- Python 3 con las dependencias instaladas (`pip install playwright cryptography`)
-- Playwright browsers instalados (`python3 -m playwright install chromium`)
-- Estar logueado en Wallapop en Chrome con la cuenta de pokeballs
+Ahora todo el proceso está automatizado y conectado directamente con **Google Drive**. No necesitas descargar ninguna carpeta a tu ordenador a mano.
 
 ---
 
-## 📁 Estructura de la carpeta de Pokeballs
+## ⚡ Flujo Rápido (Recomendado)
 
-La carpeta debe seguir esta estructura:
+Con las credenciales configuradas, todo se reduce a:
+
+```bash
+cd /Users/josematez/Desktop/oli3d_web
+
+# 1. Asegúrate de tener la sesión de Wallapop activa (si estás logueado en Chrome):
+python3 local/extract_chrome_session.py --pokeballs
+
+# 2. ¡Todo en uno! Sincroniza desde Google Drive y sube las nuevas/vendidas a Wallapop:
+python3 local/upload_wallapop.py --pokeballs
+```
+
+El script automáticamente:
+1. ☁️ **Sincroniza con Google Drive**: Descarga fotos nuevas y lee los `metadata.yaml` actualizando `db/products.json`.
+2. 🔍 **Comprueba tu catálogo publicado de Wallapop**: Detecta tanto pokeballs nuevas como las que se hayan **vendido** para volver a subirlas.
+3. 🚀 **Sube a Wallapop** únicamente las que no tengan anuncio activo.
+
+---
+
+## 📁 Estructura de la carpeta en Google Drive
+
+En tu Google Drive, la carpeta (por defecto `Pokeballs` o `Pokeballs 4`) debe seguir esta estructura:
 
 ```
-Mi_Carpeta_Pokeballs/
+Pokeballs/
 ├── 0001 - Bulbasaur/          ← Pokeball individual (NNNN - Nombre)
 │   ├── foto1.jpg
 │   ├── foto2.jpg
-│   └── metadata.yaml          ← ✨ NUEVO: precio de esta pokeball
+│   └── metadata.yaml          ← Precio de esta pokeball
 ├── 0025 - Pikachu/
 │   ├── foto1.jpg
 │   └── metadata.yaml
@@ -31,173 +48,97 @@ Mi_Carpeta_Pokeballs/
     ├── Eevee/
     │   ├── foto_pack.jpg
     │   └── metadata.yaml
-    └── Mew y Mewtwo/
+    ├── Mew y Mewtwo/
+    │   ├── foto_pack.jpg
+    │   └── metadata.yaml
+    └── Pidgey, Pidgeotto y Pidgeot/
         ├── foto_pack.jpg
         └── metadata.yaml
 ```
-
-> **Importante:** La carpeta debe contener TODAS las pokeballs, no solo las nuevas.
-> El script regenera toda la base de datos de pokeballs, pero conserva los datos
-> existentes (links de Wallapop, descripciones) de las que ya estaban.
 
 ---
 
 ## ✨ El archivo `metadata.yaml`
 
-Cada subcarpeta debe tener un archivo `metadata.yaml` con el precio de esa pokeball o pack:
+Cada subcarpeta en Google Drive debe tener un `metadata.yaml` con el precio:
 
 ```yaml
 # metadata.yaml
 price: 8.5
 ```
 
-- **Si la carpeta NO tiene `metadata.yaml`**, el script usará el precio por defecto (8.5€ para individuales, o el configurado en `PACK_INFO` para packs) y mostrará un aviso.
-- Para **packs nuevos**, también hay que añadir la entrada en `PACK_INFO` dentro de `local/import_pokeballs.py` (ver más abajo).
-
-### Flujo de trabajo en Google Drive
-
-Cuando añades una pokeball nueva:
-1. Crea la subcarpeta `NNNN - NombrePokemon/`
-2. Sube las fotos
-3. Crea el archivo `metadata.yaml` con el precio:
-   ```yaml
-   price: 9.5
-   ```
+- **Si falta `metadata.yaml`**: se usará el precio por defecto (8.5€ para individuales, 17€ para packs).
+- **Packs automáticos**: Los nombres de los Pokémon se extraen automáticamente del nombre de la carpeta (ej. `Mew y Mewtwo` o `Pidgey, Pidgeotto y Pidgeot`).
+- **Packs especiales**: Si la carpeta no lista los nombres en su título (ej: `Eevee`), especifícalos en el `metadata.yaml`:
+  ```yaml
+  price: 70.0
+  names: Eevee, Vaporeon, Jolteon, Flareon, Espeon, Umbreon, Leafeon, Glaceon, Sylveon
+  description: "Pack de 9 pokeballs: todas las evoluciones de Eevee."
+  highlighted: true
+  ```
 
 ---
 
-## Paso 1: Descarga la carpeta con TODAS las pokeballs
+## 🛠️ Comandos y Opciones Útiles
 
-Descarga la carpeta completa con todas las pokeballs (las que ya existían + las nuevas).
-
-> **Importante:** La carpeta debe contener TODAS las pokeballs, no solo las nuevas.
-
----
-
-## Paso 2: Ejecuta el script de importación
+### 1. Solo sincronizar desde Google Drive (sin subir)
+Si solo quieres actualizar la web o el catálogo local sin subir nada a Wallapop:
 
 ```bash
-cd /Users/josematez/Desktop/oli3d_web
-
-# Opción A: Pasando la ruta como argumento
-python3 local/import_pokeballs.py /ruta/a/mi/carpeta/Pokeballs
-
-# Opción B: Sin argumento (usa la ruta por defecto ~/Downloads/Pokeballs 3)
-python3 local/import_pokeballs.py
+python3 local/import_pokeballs_gdrive.py
+# O especificando una carpeta concreta:
+python3 local/import_pokeballs_gdrive.py --folder "Pokeballs 4"
 ```
 
-Esto hará:
-- ✅ Copiar las imágenes a la carpeta `products/`
-- ✅ Leer el precio de cada `metadata.yaml`
-- ✅ Regenerar las entradas de pokeballs en `db/products.json`
-- ✅ Conservar los wallapopLinks y datos de pokeballs que ya existían
-- ⚠️ Avisar si alguna carpeta no tiene `metadata.yaml` (usará precio por defecto)
-
----
-
-## Paso 3: Verifica qué pokeballs son nuevas
+### 2. Subir a Wallapop sin re-sincronizar desde Drive
+Si acabas de sincronizar y quieres saltarte el paso de Drive:
 
 ```bash
-python3 -c "
-import json
-with open('db/products.json') as f:
-    data = json.load(f)
-poke = [p for p in data['products'] if 'pokeballs' in p.get('categories', [])]
-no_link = [p for p in poke if not p.get('wallapopLink', '').strip()]
-print(f'Total pokeballs: {len(poke)}')
-print(f'Sin link de Wallapop (se subirán): {len(no_link)}')
-for p in no_link:
-    print(f'  ➕ {p[\"id\"]} -> {p[\"name\"]} @ {p[\"price\"]}€')
-"
+python3 local/upload_wallapop.py --pokeballs --no-import
 ```
 
-Si ves las nuevas pokeballs listadas como "sin link", todo está correcto.
+### 3. Modo visual (ver el navegador en acción)
+```bash
+python3 local/upload_wallapop.py --pokeballs --headed
+```
+
+### 4. Saltar comprobación de links (subir directamente las que no tengan link)
+```bash
+python3 local/upload_wallapop.py --pokeballs --skip-check
+```
+
+### 5. Subir una pokeball o pack específico
+```bash
+python3 local/upload_wallapop.py --id pokeball_0151_mew --headed
+```
 
 ---
 
-## Paso 4: Actualiza la sesión de Wallapop
+## 🔑 Gestión de Sesiones
 
-La sesión de Wallapop puede caducar. Antes de subir, actualízala:
-
+### Sesión de Wallapop caducada
+Si la sesión de Wallapop caduca:
 ```bash
-# Si estás logueado en Chrome con la cuenta de pokeballs:
+# Opción A (rápida si estás logueado en Chrome):
 python3 local/extract_chrome_session.py --pokeballs
-```
 
-Si eso no funciona o la sesión ha caducado, haz login manual:
-
-```bash
+# Opción B (login manual en ventana de navegador):
 python3 local/upload_wallapop.py --login --pokeballs --profile
-# → Se abre un navegador, inicia sesión manualmente, y pulsa Enter en la terminal
 ```
+
+### Sesión de Google Drive
+- Las credenciales se configuran una sola vez en `local/credentials.json`.
+- El token de sesión se guarda automáticamente en `local/sessions/gdrive_token.json`.
 
 ---
 
-## Paso 5: Sube las pokeballs nuevas a Wallapop
-
-```bash
-# Sube solo las pokeballs sin link (las nuevas), sin comprobar los links existentes
-python3 local/upload_wallapop.py --pokeballs --skip-check
-```
-
-El script automáticamente:
-- ⏩ Salta las pokeballs que ya tienen link de Wallapop
-- 🚀 Sube las que no tienen link
-- 💾 Guarda el nuevo link en `products.json` tras cada subida exitosa
-- ⏳ Espera 12 segundos entre subidas para no saturar Wallapop
-
-### Opciones útiles
-
-```bash
-# Ver el navegador mientras sube (modo visual)
-python3 local/upload_wallapop.py --pokeballs --skip-check --headed
-
-# Guardar capturas de pantalla de cada paso (debug)
-python3 local/upload_wallapop.py --pokeballs --skip-check --debug
-
-# Subir solo una pokeball concreta
-python3 local/upload_wallapop.py --id pokeball_0016_pidgey --headed
-
-# Comprobar también que los links existentes siguen activos (más lento)
-python3 local/upload_wallapop.py --pokeballs
-```
-
----
-
-## Resumen rápido (copiar y pegar)
-
-```bash
-cd /Users/josematez/Desktop/oli3d_web
-
-# 1. Importar pokeballs desde la carpeta
-python3 local/import_pokeballs.py /ruta/a/Pokeballs
-
-# 2. Actualizar sesión de Wallapop
-python3 local/extract_chrome_session.py --pokeballs
-
-# 3. Subir las nuevas a Wallapop
-python3 local/upload_wallapop.py --pokeballs --skip-check
-```
-
----
-
-## Archivos clave
+## 📂 Archivos clave
 
 | Archivo | Qué hace |
 |---------|----------|
-| `db/products.json` | Base de datos de todos los productos |
-| `local/import_pokeballs.py` | Importa carpetas de pokeballs → regenera DB + copia imágenes |
-| `local/extract_chrome_session.py` | Extrae cookies de Wallapop de Chrome |
-| `local/upload_wallapop.py` | Sube productos a Wallapop automáticamente |
-| `local/sessions/wallapop_pokeballs.json` | Sesión guardada de Wallapop |
-
----
-
-## ⚠️ Notas importantes
-
-- **Precio por complejidad**: Cada subcarpeta debe tener un `metadata.yaml` con `price: X.X`. Si falta, se usa 8.5€ por defecto para individuales.
-- Si añades un **pack nuevo**, debes:
-  1. Crear la carpeta en `0000 - Packs/NombrePack/` con sus fotos y `metadata.yaml`
-  2. Añadir una entrada en `PACK_INFO` dentro de `local/import_pokeballs.py`
-- La carpeta de pokeballs debe tener **todas** las pokeballs, no solo las nuevas.
-- Si una subida falla, puedes volver a ejecutar el comando — solo intentará las que no tienen link.
+| `local/upload_wallapop.py` | Script principal: auto-sincroniza con Drive y sube a Wallapop |
+| `local/import_pokeballs_gdrive.py` | Conexión con Google Drive API para importar productos e imágenes |
+| `local/import_pokeballs.py` | Importador alternativo desde carpeta descargada localmente |
+| `local/extract_chrome_session.py` | Extrae cookies de Wallapop desde Chrome |
+| `db/products.json` | Base de datos principal de todos los productos |
+| `local/sessions/` | Sesiones guardadas de Wallapop y Google Drive (gitignored) |
